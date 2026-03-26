@@ -1,8 +1,15 @@
 const express = require("express");
 const cors = require("cors");
+const mongoose = require("mongoose");
+const dotenv = require ("dotenv")
+
+mongoose.connect(`mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@${process.env.DB_URL}`)
+
+dotenv.config();
 
 const app = express();
 const PORT = 3001;
+
 
 app.use(cors());
 app.use(express.json());
